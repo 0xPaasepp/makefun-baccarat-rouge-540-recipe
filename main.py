@@ -28,11 +28,18 @@ RECIPE = (
 
 
 def main() -> int:
+    if not 1 <= len(RECIPE) <= 1000:
+        print(f"recipe length {len(RECIPE)} out of range (1-1000)", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(RECIPE)
+    with open(path, "rb") as f:
+        if f.read() != RECIPE.encode("utf-8"):
+            print("written file does not match recipe", file=sys.stderr)
+            return 1
     return 0
 
 
